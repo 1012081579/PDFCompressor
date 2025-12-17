@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Compressor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF Compressor</h1>
+            <p class="subtitle">Upload PDF file, compress with one click</p>
+        </header>
+
+        <main>
+            <!-- File Upload Area -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">PDF</div>
+                    <p class="upload-text">Drag PDF file here</p>
+                    <p class="upload-hint">or click to select file</p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-name">
+                        <span class="file-icon">—</span>
+                        <span id="fileName"></span>
+                    </div>
+                    <div class="file-size">
+                        Original size: <span id="originalSize"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Compress Button -->
+            <div class="action-section">
+                <button id="compressBtn" class="btn btn-primary" disabled>
+                    Compress
+                </button>
+            </div>
+
+            <!-- Progress Display -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Compressing...</p>
+            </div>
+
+            <!-- Result Area -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-card">
+                    <h3>Compression Complete</h3>
+                    <div class="result-info">
+                        <div class="result-item">
+                            <span class="result-label">Original size:</span>
+                            <span class="result-value" id="resultOriginalSize"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Compressed size:</span>
+                            <span class="result-value" id="resultCompressedSize"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Compression ratio:</span>
+                            <span class="result-value" id="compressionRatio"></span>
+                        </div>
+                        <div class="result-item" id="compressionParams" style="display: none;">
+                            <span class="result-label">Compression parameters:</span>
+                            <span class="result-value" id="compressionParamsValue"></span>
+                        </div>
+                        <div class="result-status" id="resultStatus"></div>
+                    </div>
+                    <button id="downloadBtn" class="btn btn-success">
+                        Download Compressed PDF
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load pdf-lib and pdf.js for compression -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
